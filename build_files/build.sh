@@ -30,6 +30,10 @@ dnf5 -y install \
     nvidia-settings \
     libva-nvidia-driver
 
+curl -s -L https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo -o /etc/yum.repos.d/nvidia-container-toolkit.repo
+dnf5 install -y nvidia-container-toolkit
+rm -f /etc/yum.repos.d/nvidia-container-toolkit.repo
+
 # 5. Disable third-party repo after install and clean DNF metadata for bootc lint
 sed -i 's@enabled=1@enabled=0@g' /etc/yum.repos.d/negativo17-fedora-nvidia.repo
 dnf5 clean all
